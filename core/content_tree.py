@@ -5,7 +5,7 @@ a tree of *objects*: **containers** (folders) and **items** (videos), each with
 an *object ID* chosen by the server. The player starts at ID "0" (the root) and
 asks for the children of whatever the user opens. See docs/04-content-directory.md.
 
-TagDLNA's tree, and the object IDs it uses::
+Prism's tree, and the object IDs it uses::
 
     0                         root
     ├── tags                  By Tag
@@ -138,7 +138,7 @@ class ContentTree:
         """(title, parent ID) of a container, for a Browse "BrowseMetadata" request."""
         with self.library.db() as conn:
             if object_id == "0":
-                return "TagDLNA", "-1"  # "-1" means "no parent" in UPnP
+                return "Prism", "-1"  # "-1" means "no parent" in UPnP
             if object_id in ROOT_TITLES:
                 return ROOT_TITLES[object_id], "0"
             if object_id.startswith("t:"):

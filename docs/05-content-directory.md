@@ -20,7 +20,7 @@ Every object has:
 
 The root always has ID **`"0"`**. That's the one fixed point; every other ID is invented by the server and is opaque to the player. The player never builds an ID itself: it only uses IDs the server handed it in an earlier reply.
 
-That's the freedom TagDLNA uses: the tree doesn't have to match folders on disk. **The same video can appear in many containers** (under each of its tags, under Liked, in a saved search, in its real folder).
+That's the freedom Prism uses: the tree doesn't have to match folders on disk. **The same video can appear in many containers** (under each of its tags, under Liked, in a saved search, in its real folder).
 
 In the code, `content_tree.py` represents these as two small named tuples:
 
@@ -36,7 +36,7 @@ class Item(NamedTuple):        # a video
     parent_id: str
 ```
 
-## TagDLNA's tree and its object IDs
+## Prism's tree and its object IDs
 
 The ID scheme (from the docstring at the top of `content_tree.py`):
 
@@ -74,7 +74,7 @@ Browse(ObjectID, BrowseFlag, Filter, StartingIndex, RequestedCount, SortCriteria
   → Result, NumberReturned, TotalMatches, UpdateID
 ```
 
-| Argument | TagDLNA's handling |
+| Argument | Prism's handling |
 |---|---|
 | `ObjectID` | Which object. Empty means `"0"` |
 | `BrowseFlag` | `BrowseDirectChildren` → `tree.children(id)`: what's inside. `BrowseMetadata` → `tree.metadata(id)`: the object itself |
@@ -99,7 +99,7 @@ count = int(args.get("RequestedCount") or 0)
 page = entries[start:start + count] if count > 0 else entries[start:]
 ```
 
-TagDLNA computes the full list and slices it. For a home library (thousands, not millions, of videos) that's fast and simple.
+Prism computes the full list and slices it. For a home library (thousands, not millions, of videos) that's fast and simple.
 
 ### `BrowseMetadata`
 
@@ -135,7 +135,7 @@ Reading it:
 - **Namespaces.** `dc:` is Dublin Core, a general metadata standard (`dc:title`, `dc:date`, `dc:creator`). `upnp:` holds UPnP-specific properties (`upnp:class`, `upnp:genre`, `upnp:albumArtURI`). `dlna:` holds DLNA additions.
 - **`restricted="1"`**: the player may not modify this object.
 - **`childCount`**: lets the player show "(12)" next to a folder without opening it.
-- **`upnp:genre`**: TagDLNA exposes your tags as genres. Some players display or filter by genre.
+- **`upnp:genre`**: Prism exposes your tags as genres. Some players display or filter by genre.
 - **`<res>`**: the *resource*, the URL to play. Its `protocolInfo` attribute is the single most important string in DLNA. → [doc 6](06-streaming.md#protocolinfo)
 - **`upnp:albumArtURI`** (not shown; only when thumbnails are on): a thumbnail URL. `dlna:profileID="JPEG_TN"` says it's a small JPEG thumbnail.
 
@@ -190,9 +190,9 @@ Implementing that whole language would be a lot of work for little gain, since f
 
 Players may cache folder listings. The **`SystemUpdateID`** is a counter the server increases whenever its content changes; it comes back as `UpdateID` with every Browse and from the `GetSystemUpdateID` action. A player that sees a new value knows its cache is stale.
 
-In TagDLNA it's the `update_id` row in the `meta` table, increased by `Library._bump_update_id()` after scans that found changes, and after every tag, rating, rule or search change.
+In Prism it's the `update_id` row in the `meta` table, increased by `Library._bump_update_id()` after scans that found changes, and after every tag, rating, rule or search change.
 
-Strictly, UPnP also has *per-container* update IDs and evented notifications. TagDLNA keeps just the global counter. If a player still shows an old listing, backing out of the server and in again usually refreshes it.
+Strictly, UPnP also has *per-container* update IDs and evented notifications. Prism keeps just the global counter. If a player still shows an old listing, backing out of the server and in again usually refreshes it.
 
 ## Next
 

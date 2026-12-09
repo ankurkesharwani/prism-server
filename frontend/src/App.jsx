@@ -26,7 +26,7 @@ import Toast from './components/Toast.jsx'
 
 const PAGE_SIZE = 200          // videos fetched per "Show more"
 const SEARCH_DEBOUNCE_MS = 300 // wait this long after the last keystroke before searching
-const EMPTY_OVERVIEW = { name: 'TagDLNA', tags: [], rules: [], searches: [], folders: [], videos: 0, thumbs: false }
+const EMPTY_OVERVIEW = { name: 'Prism', tags: [], rules: [], searches: [], folders: [], videos: 0, thumbs: false }
 
 export default function App() {
   const [overview, setOverview] = useState(EMPTY_OVERVIEW)
@@ -179,7 +179,7 @@ export default function App() {
   /** Move videos to the trash after confirming. `description` is used in the question. */
   const deleteVideos = useCallback(guard(async (videoIds, description) => {
     if (!window.confirm(`Move ${description} to the trash?\n\nUntil you empty the trash you can still ` +
-      'get it back from the .tagdlna-trash folder in your media folder.')) return false
+      'get it back from the .prism-trash folder in your media folder.')) return false
     const deletedIds = new Set(videoIds)
 
     // Deleting the video that's playing moves on to the next one (or the previous, or closes).

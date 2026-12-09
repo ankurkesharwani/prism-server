@@ -1,6 +1,6 @@
 # 10. Hands-on: talk to the server yourself
 
-The best way to understand DLNA is to do what a player does, by hand. Every step below works against a running TagDLNA. You need `curl` and `python3`.
+The best way to understand DLNA is to do what a player does, by hand. Every step below works against a running Prism. You need `curl` and `python3`.
 
 Start the server with verbose logging so you can watch each request arrive:
 
@@ -8,7 +8,7 @@ Start the server with verbose logging so you can watch each request arrive:
 python3 server.py /path/to/videos -v
 ```
 
-In the commands below, replace `192.168.1.20` with the address the server prints at startup (`'TagDLNA' is running. Tag videos at http://…`).
+In the commands below, replace `192.168.1.20` with the address the server prints at startup (`'Prism' is running. Tag videos at http://…`).
 
 ```bash
 SERVER=http://192.168.1.20:8200
@@ -38,7 +38,7 @@ except socket.timeout:
 EOF
 ```
 
-Look for the reply with `SERVER: … TagDLNA/1.0` and note its `LOCATION`. Try changing `ST:` to `ssdp:all` to see every device and service on your network.
+Look for the reply with `SERVER: … Prism/1.0` and note its `LOCATION`. Try changing `ST:` to `ssdp:all` to see every device and service on your network.
 
 To watch the *announcements* instead, listen on the multicast group (stop with Ctrl+C):
 
@@ -52,12 +52,12 @@ sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
                 struct.pack("4s4s", socket.inet_aton("239.255.255.250"), socket.inet_aton("0.0.0.0")))
 while True:
     data, sender = sock.recvfrom(4096)
-    if b"TagDLNA" in data:
+    if b"Prism" in data:
         print(f"--- from {sender[0]}\n{data.decode()}")
 EOF
 ```
 
-Restart TagDLNA in another terminal: you'll see `ssdp:byebye` on shutdown and three `ssdp:alive` rounds on startup.
+Restart Prism in another terminal: you'll see `ssdp:byebye` on shutdown and three `ssdp:alive` rounds on startup.
 
 ## 2. Description
 
@@ -152,4 +152,4 @@ curl -s -X POST $SERVER/api/rate -d '{"ids":[1],"rating":9}'     # 400 with a me
 
 ## Next
 
-[11. Extending TagDLNA →](11-extending.md)
+[11. Extending Prism →](11-extending.md)

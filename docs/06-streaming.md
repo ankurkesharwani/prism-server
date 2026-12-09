@@ -21,11 +21,11 @@ GET /media/1/kyoto_8K_180_LR.mp4 HTTP/1.1
 Range: bytes=1000-
 ```
 
-"Send me everything from byte 1000." TagDLNA's reply (captured):
+"Send me everything from byte 1000." Prism's reply (captured):
 
 ```http
 HTTP/1.1 206 Partial Content
-Server: Linux/1.0 UPnP/1.0 TagDLNA/1.0
+Server: Linux/1.0 UPnP/1.0 Prism/1.0
 Content-Type: video/mp4
 Content-Length: 4000
 Accept-Ranges: bytes
@@ -99,7 +99,7 @@ Players use the MIME type (from `VIDEO_MIME` in `constants.py`) to decide whethe
 
 Many players don't care about these details, but some (especially TVs) refuse to play or seek without them, so it's worth sending the standard values.
 
-A full DLNA server can also add `DLNA.ORG_PN` (*profile name*, e.g. `AVC_MP4_MP_HD_1080i_AAC`) to declare the exact codec profile. Working that out means inspecting the file's codecs, so TagDLNA omits it, which DLNA allows.
+A full DLNA server can also add `DLNA.ORG_PN` (*profile name*, e.g. `AVC_MP4_MP_HD_1080i_AAC`) to declare the exact codec profile. Working that out means inspecting the file's codecs, so Prism omits it, which DLNA allows.
 
 ### The transferMode header
 
@@ -128,7 +128,7 @@ A semaphore allows at most two ffmpeg processes at once, so opening a folder wit
 
 ## Why formats sometimes don't play
 
-TagDLNA sends files untouched. If the player can't decode the codec (common with H.265/HEVC in older players, or WMV/AVI in VR players), it can't play it, and nothing on the server side changes that. Servers like Plex solve this by **transcoding** (converting on the fly with ffmpeg), at the cost of heavy CPU use and some quality. TagDLNA deliberately doesn't.
+Prism sends files untouched. If the player can't decode the codec (common with H.265/HEVC in older players, or WMV/AVI in VR players), it can't play it, and nothing on the server side changes that. Servers like Plex solve this by **transcoding** (converting on the fly with ffmpeg), at the cost of heavy CPU use and some quality. Prism deliberately doesn't.
 
 The same applies to the web UI's built-in player: browsers reliably play MP4 (H.264) and WebM only.
 

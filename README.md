@@ -1,8 +1,8 @@
-# TagDLNA
+# Prism
 
 A small DLNA media server that lets you browse your videos **by tag**. The server uses only Python's standard library, with SQLite for tags. The web UI is a React + Vite app in `frontend/`.
 
-📖 **New to DLNA?** The [docs/](docs/README.md) folder explains how DLNA works from scratch and walks through how TagDLNA implements each part: discovery, browsing, streaming, the database and the web UI.
+📖 **New to DLNA?** The [docs/](docs/README.md) folder explains how DLNA works from scratch and walks through how Prism implements each part: discovery, browsing, streaming, the database and the web UI.
 
 ## Install
 
@@ -16,31 +16,33 @@ This will:
 - Set up a dedicated Python virtual environment in `venv/` and install `requirements.txt` (empty for now; the server uses only the standard library).
 - Install the web UI's packages at the exact versions in `frontend/package-lock.json` and build it into `frontend/dist`.
 - Tell you if ffmpeg is missing (optional, for thumbnails; see `requirements.txt` for install commands).
-- Add this folder to your `$PATH` in `~/.bashrc`, `~/.zshrc` or `~/.config/fish/config.fish`, so you can run `tagdlna` from any terminal.
+- Add this folder to your `$PATH` in `~/.bashrc`, `~/.zshrc` or `~/.config/fish/config.fish`, so you can run `prism-server` from any terminal.
 
 Open a new terminal (or `source` your shell's rc file) afterwards. Run `./install` again after changing the web UI. `./clean` removes the virtual environment, `frontend/node_modules` and `frontend/dist`.
 
 ## Run it
 
 ```bash
-tagdlna /path/to/videos [options]
+prism-server /path/to/videos [options]
 ```
 
-This starts the DLNA server and serves the web UI on the same port. (`tagdlna` runs `server.py` inside the virtual environment; `python3 server.py ...` works too.)
+This starts the DLNA server and serves the web UI on the same port. (`prism-server` runs `server.py` inside the virtual environment; `python3 server.py ...` works too.)
 
-> 💡 The database defaults to `./tagdlna.db` in the folder you run the command from. Since `tagdlna` can be run from anywhere, pass `--db` with a fixed path so your tags always end up in the same file.
+> 💡 The database defaults to `./prism.db` in the folder you run the command from. Since `prism-server` can be run from anywhere, pass `--db` with a fixed path so your tags always end up in the same file.
+
+> 🔁 **Upgrading from TagDLNA?** Prism was called TagDLNA before. If there's no `prism.db` but there is a `tagdlna.db`, Prism keeps using it (and its `tagdlna-thumbs` folder), and an existing `.tagdlna-trash` folder keeps working until you empty it. Your player sees the same server under its new name.
 
 The folder is scanned **recursively**. Then:
 
 1. Open `http://<your-computer-ip>:8200/` in a browser to tag videos. The Quest's built-in browser works too. The address is printed when the server starts.
-2. On the Quest, open your VR player's DLNA / media server section and pick **TagDLNA**.
+2. On the Quest, open your VR player's DLNA / media server section and pick **Prism**.
 
 ### Options
 
 | Option | Default | What it does |
 |---|---|---|
-| `--db FILE` | `./tagdlna.db` | Where tags are stored. Keep this file safe; it holds your manual tags. |
-| `--name NAME` | `TagDLNA` | Server name shown in players |
+| `--db FILE` | `./prism.db` | Where tags are stored. Keep this file safe; it holds your manual tags. |
+| `--name NAME` | `Prism` | Server name shown in players |
 | `--port N` | `8200` | HTTP port |
 | `--ip ADDR` | auto | LAN IP to advertise. Set it if the server is found but videos won't play (computers with several network adapters or a VPN). |
 | `--rescan MIN` | `10` | Rescan interval in minutes (`0` = only at startup or with the Rescan button) |
@@ -57,7 +59,7 @@ The folder is scanned **recursively**. Then:
 ```
 install                   sets up venv, builds the web UI, adds this folder to PATH
 clean                     removes venv and web UI build output
-tagdlna                   launcher: runs server.py inside the venv
+prism-server            launcher: runs server.py inside the venv
 server.py                 entry point: parses options, wires everything up, runs the server
 core/
   constants.py            MIME types, UPnP identifiers, VR filename tokens
@@ -81,7 +83,7 @@ frontend/                 React + Vite web UI
 
 ### Working on the web UI
 
-Run the Python server, then start Vite's dev server with hot reload. It proxies `/api`, `/media` and `/thumb` to the Python server on port 8200 (set `TAGDLNA_URL` to change that):
+Run the Python server, then start Vite's dev server with hot reload. It proxies `/api`, `/media` and `/thumb` to the Python server on port 8200 (set `PRISM_URL` to change that):
 
 ```bash
 python3 server.py /path/to/videos
@@ -114,18 +116,18 @@ The web page is also a video browser and player:
 
 Start the server with `--allow-delete` to get delete buttons: 🗑 on each video, **Delete selected** in the selection bar, and **🗑 Delete** in the player, which moves on to the next video. This is handy while watching in VR: switch to the Quest browser, delete, and go back to your player.
 
-Deleted videos aren't erased right away. They're moved to a `.tagdlna-trash` folder inside your media folder, keeping their subfolders. To restore one, move it back out of that folder (its manual tags are lost). **Empty trash** in the sidebar deletes them for good.
+Deleted videos aren't erased right away. They're moved to a `.prism-trash` folder inside your media folder, keeping their subfolders. To restore one, move it back out of that folder (its manual tags are lost). **Empty trash** in the sidebar deletes them for good.
 
 Deleting is off by default because the web page has no password: with it on, anyone on your network can delete your videos.
 
-**Thumbnails** need [ffmpeg](https://ffmpeg.org/download.html) installed. They are made the first time you see each video and stored in a `tagdlna-thumbs` folder next to the database. For 3D and VR videos the thumbnail shows one eye, cropped to the centre, so it isn't a stretched double image. DLNA players that show cover art get the same thumbnails. Without ffmpeg everything else still works, with plain tiles instead.
+**Thumbnails** need [ffmpeg](https://ffmpeg.org/download.html) installed. They are made the first time you see each video and stored in a `prism-thumbs` folder next to the database. For 3D and VR videos the thumbnail shows one eye, cropped to the centre, so it isn't a stretched double image. DLNA players that show cover art get the same thumbnails. Without ffmpeg everything else still works, with plain tiles instead.
 
 **What plays in the browser:** browsers play MP4 (H.264) and WebM reliably. MKV, AVI, WMV and H.265/HEVC often don't play; the page tells you when that happens, and those files still play in a DLNA player. In the Quest browser, videos play on a flat screen, so 180° and 360° videos look like a distorted flat image there. Use your VR player app for those.
 
 ## What you see in the player
 
 ```
-TagDLNA
+Prism
 ├── By Tag
 │   └── travel (12)
 │       ├── + Narrow down by another tag    → travel + japan → travel + japan + vr180 ...

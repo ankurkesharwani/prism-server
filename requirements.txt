@@ -1,4 +1,4 @@
-# Python dependencies for TagDLNA, installed into venv/ by `./install`.
+# Python dependencies for Prism, installed into venv/ by `./install`.
 #
 # The server currently uses only the Python standard library (3.8+), so there
 # is nothing to install here yet. Add pinned packages below as needed, e.g.:

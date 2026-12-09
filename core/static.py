@@ -4,7 +4,7 @@ import mimetypes
 import os
 
 # Shown instead of the web UI if `npm run build` hasn't been run yet.
-NOT_BUILT_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>TagDLNA</title>
+NOT_BUILT_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>Prism</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;background:#111316;color:#e7e9ec;max-width:640px;margin:60px auto;padding:0 16px}
 code{background:#1a1d22;padding:2px 6px;border-radius:6px}</style></head><body>
 <h1>The web UI hasn't been built yet</h1>

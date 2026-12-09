@@ -4,7 +4,7 @@
 
 ## The problem
 
-When you open the media server list in your VR player, how does it know TagDLNA exists, and at which IP address and port? You never typed it in.
+When you open the media server list in your VR player, how does it know Prism exists, and at which IP address and port? You never typed it in.
 
 The answer is **SSDP**, the Simple Service Discovery Protocol. It's how every UPnP device on a network finds every other one.
 
@@ -33,9 +33,9 @@ ST: urn:schemas-upnp-org:device:MediaServer:1
 - `ST` (*search target*) says what it's looking for: here, any MediaServer. It could also be `ssdp:all` (everything), `upnp:rootdevice`, a specific service type, or one device's `uuid:…`.
 - `MX` is how many seconds responders may wait before answering (randomising replies stops every device answering at the same instant).
 
-### 2. The response: TagDLNA answering
+### 2. The response: Prism answering
 
-If the `ST` matches something we are, we reply **directly to the player** (unicast), once per matching target. This is a real reply captured from TagDLNA:
+If the `ST` matches something we are, we reply **directly to the player** (unicast), once per matching target. This is a real reply captured from Prism:
 
 ```http
 HTTP/1.1 200 OK
@@ -43,7 +43,7 @@ CACHE-CONTROL: max-age=1800
 DATE: Wed, 09 Dec 2026 18:44:24 GMT
 EXT:
 LOCATION: http://192.168.1.20:8200/description.xml
-SERVER: Linux/1.0 UPnP/1.0 TagDLNA/1.0
+SERVER: Linux/1.0 UPnP/1.0 Prism/1.0
 ST: urn:schemas-upnp-org:device:MediaServer:1
 USN: uuid:4b9edd5c-0000-0000-0000-a3c5e702222f::urn:schemas-upnp-org:device:MediaServer:1
 Content-Length: 0
@@ -67,16 +67,16 @@ CACHE-CONTROL: max-age=1800
 LOCATION: http://192.168.1.20:8200/description.xml
 NT: urn:schemas-upnp-org:device:MediaServer:1
 NTS: ssdp:alive
-SERVER: Linux/1.0 UPnP/1.0 TagDLNA/1.0
+SERVER: Linux/1.0 UPnP/1.0 Prism/1.0
 USN: uuid:4b9edd5c-…::urn:schemas-upnp-org:device:MediaServer:1
 ```
 
 - `NT` (*notification type*) is like `ST` in a search.
 - `NTS` (*notification sub-type*) is `ssdp:alive` ("I'm here") or `ssdp:byebye` ("I'm leaving, forget me").
 
-## What TagDLNA announces
+## What Prism announces
 
-A device announces several "targets", each with its own USN. `SSDP.targets` holds TagDLNA's five:
+A device announces several "targets", each with its own USN. `SSDP.targets` holds Prism's five:
 
 | Target (`NT` / `ST`) | USN | Meaning |
 |---|---|---|
@@ -130,7 +130,7 @@ On machines with VPNs or several adapters the guess can be wrong. The player the
 | Symptom | Likely cause |
 |---|---|
 | Server never appears | Firewall blocks UDP 1900 in or out; devices on different networks (guest Wi-Fi); "client isolation" on the router; Docker without `--network host` |
-| `Cannot listen on UDP port 1900` in the log | Something else holds the port without `SO_REUSEPORT`. TagDLNA still announces, so players usually still find it |
+| `Cannot listen on UDP port 1900` in the log | Something else holds the port without `SO_REUSEPORT`. Prism still announces, so players usually still find it |
 | Appears but can't be opened | `LOCATION` has the wrong IP (use `--ip`), or TCP 8200 is blocked |
 
 To watch discovery yourself, see [doc 10](10-hands-on.md#1-discovery).

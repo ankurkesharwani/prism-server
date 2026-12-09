@@ -100,7 +100,7 @@ function Trash({ trash, onEmpty }) {
         </div>
       </div>
       <p className="muted">
-        Deleted videos wait in the <b>.tagdlna-trash</b> folder inside your media folder. Move a file back
+        Deleted videos wait in the <b>.prism-trash</b> folder inside your media folder. Move a file back
         out of it to restore it (its manual tags are not kept).
       </p>
     </section>

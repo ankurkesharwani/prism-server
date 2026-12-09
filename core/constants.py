@@ -22,7 +22,7 @@ VIDEO_MIME = {
 DLNA_FEATURES = "DLNA.ORG_OP=01;DLNA.ORG_CI=0;DLNA.ORG_FLAGS=01700000000000000000000000000000"
 
 # Sent in the SERVER header of HTTP and SSDP replies: "<OS>/<version> UPnP/1.0 <product>/<version>".
-SERVER_ID = f"{platform.system() or 'OS'}/1.0 UPnP/1.0 TagDLNA/1.0"
+SERVER_ID = f"{platform.system() or 'OS'}/1.0 UPnP/1.0 Prism/1.0"
 
 # UPnP type identifiers ("URNs"). Players search the network for these.
 DEVICE_TYPE = "urn:schemas-upnp-org:device:MediaServer:1"

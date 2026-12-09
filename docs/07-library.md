@@ -2,11 +2,11 @@
 
 **Code:** `core/library.py`
 
-The `Library` class is TagDLNA's model: everything it knows about your videos. Nothing else touches the database. This page has no DLNA in it; it's the data side that the DLNA tree ([doc 5](05-content-directory.md)) and the web UI ([doc 9](09-web-ui.md)) are views of.
+The `Library` class is Prism's model: everything it knows about your videos. Nothing else touches the database. This page has no DLNA in it; it's the data side that the DLNA tree ([doc 5](05-content-directory.md)) and the web UI ([doc 9](09-web-ui.md)) are views of.
 
 ## The database
 
-A single SQLite file (`--db`, default `./tagdlna.db`). The schema is the `SCHEMA` string at the top of `library.py`:
+A single SQLite file (`--db`, default `./prism.db`). The schema is the `SCHEMA` string at the top of `library.py`:
 
 ```mermaid
 erDiagram
@@ -137,7 +137,7 @@ Two integer columns on `videos`: `rating` (0 = unrated, 1–5 stars) and `liked`
 
 ## The trash
 
-With `--allow-delete`, `trash_videos(ids)` moves files into `.tagdlna-trash/` inside the media folder, keeping their subfolders, and deletes their rows.
+With `--allow-delete`, `trash_videos(ids)` moves files into `.prism-trash/` inside the media folder, keeping their subfolders, and deletes their rows.
 
 - Moving within the same disk is an instant rename (`os.rename`). Only if that fails with `EXDEV` (*cross-device link*: the video is on another disk through a symlink) does `_move_file()` fall back to copy-then-delete. If the delete fails, it removes the copy again, so a failed delete never leaves a duplicate in the trash.
 - Name clashes get ` (2)`, ` (3)` … (`_trash_destination`).

@@ -6,16 +6,16 @@ Discovery gave the player one URL. This page covers what it finds there, and how
 
 ## Step 1: the device description
 
-The player GETs the `LOCATION` URL, `/description.xml`. TagDLNA's (built by `upnp.device_description()`):
+The player GETs the `LOCATION` URL, `/description.xml`. Prism's (built by `upnp.device_description()`):
 
 ```xml
 <root xmlns="urn:schemas-upnp-org:device-1-0" xmlns:dlna="urn:schemas-dlna-org:device-1-0">
   <specVersion><major>1</major><minor>0</minor></specVersion>
   <device>
     <deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType>
-    <friendlyName>TagDLNA</friendlyName>
-    <manufacturer>TagDLNA</manufacturer>
-    <modelName>TagDLNA</modelName>
+    <friendlyName>Prism</friendlyName>
+    <manufacturer>Prism</manufacturer>
+    <modelName>Prism</modelName>
     <modelDescription>Tag-based video server</modelDescription>
     <modelNumber>1.0</modelNumber>
     <UDN>uuid:4b9edd5c-0000-0000-0000-a3c5e702222f</UDN>
@@ -60,7 +60,7 @@ A UPnP MediaServer must offer two services:
 - **ContentDirectory** (CDS): browse and search the media. This is where all the interesting work happens. → [doc 5](05-content-directory.md)
 - **ConnectionManager** (CMS): reports which formats the server can send, and tracks "connections". For a server that just serves HTTP files this is mostly a formality; `MediaServer._connection_manager()` answers its three actions with fixed values and the list of MIME types from `VIDEO_MIME`.
 
-(A full MediaServer may also offer AVTransport, for servers that push playback. TagDLNA doesn't need it.)
+(A full MediaServer may also offer AVTransport, for servers that push playback. Prism doesn't need it.)
 
 ## Step 2: the service descriptions (SCPD)
 
@@ -91,7 +91,7 @@ and a `serviceStateTable` of *state variables*:
 
 The odd part: **UPnP arguments get their type by pointing at a state variable.** Variables named `A_ARG_TYPE_*` exist only to give an argument a type (`string`, `ui4` = unsigned 32-bit int, …). Real state variables like `SystemUpdateID` can also be *evented*: subscribers are told when they change.
 
-In TagDLNA both SCPDs are built once at import time by `upnp.scpd(actions, state_variables)` from Python lists, as `CDS_SCPD` and `CMS_SCPD`. Most players never even fetch them; they already know the standard services.
+In Prism both SCPDs are built once at import time by `upnp.scpd(actions, state_variables)` from Python lists, as `CDS_SCPD` and `CMS_SCPD`. Most players never even fetch them; they already know the standard services.
 
 ## Step 3: calling an action with SOAP
 
@@ -150,13 +150,13 @@ Failures are returned as a SOAP **Fault** with HTTP status **500**, containing a
 </s:Fault>
 ```
 
-| Code | Meaning | TagDLNA raises it when |
+| Code | Meaning | Prism raises it when |
 |---|---|---|
 | 401 | Invalid action | `handle_action()` returns `None` (unknown action name) |
 | 402 | Invalid args | a `ValueError`, e.g. `StartingIndex` isn't a number |
 | 701 | No such object | `NoSuchObject` from `ContentTree`, e.g. a tag that was deleted |
 
-### How TagDLNA handles a SOAP call
+### How Prism handles a SOAP call
 
 `Handler.handle_soap(service)`:
 
@@ -170,7 +170,7 @@ Failures are returned as a SOAP **Fault** with HTTP status **500**, containing a
 
 ## Events (GENA), briefly
 
-UPnP lets clients `SUBSCRIBE` to a service's `eventSubURL`; the device then sends `NOTIFY` HTTP requests to a callback URL when evented variables (like `SystemUpdateID`) change. TagDLNA accepts subscriptions and replies with a subscription ID (some players refuse to continue otherwise) but **never sends events**. Players see changes through the `UpdateID` that comes back with every Browse instead. → [doc 5](05-content-directory.md#updateid-telling-players-something-changed)
+UPnP lets clients `SUBSCRIBE` to a service's `eventSubURL`; the device then sends `NOTIFY` HTTP requests to a callback URL when evented variables (like `SystemUpdateID`) change. Prism accepts subscriptions and replies with a subscription ID (some players refuse to continue otherwise) but **never sends events**. Players see changes through the `UpdateID` that comes back with every Browse instead. → [doc 5](05-content-directory.md#updateid-telling-players-something-changed)
 
 ## Next
 

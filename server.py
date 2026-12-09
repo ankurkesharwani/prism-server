@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TagDLNA - a small DLNA / UPnP media server that lets you browse videos by tag.
+Prism - a small DLNA / UPnP media server that lets you browse videos by tag.
 
 Standard library only (Python 3.8+), tags stored in SQLite.
 
@@ -11,7 +11,7 @@ React web UI from frontend/dist on the same port. Then:
   * open http://<this-computer-ip>:8200/ in any browser (the Quest browser works)
     to tag videos, tag whole folders recursively, and save searches;
   * in your DLNA player (e.g. a VR video player on Meta Quest) open the
-    "TagDLNA" media server and browse By Tag / Saved Searches / Folders.
+    "Prism" media server and browse By Tag / Saved Searches / Folders.
 
 This file only wires the pieces together; the work is done in core/.
 docs/02-architecture.md explains how they fit.
@@ -33,17 +33,31 @@ from core.static import StaticFiles
 from core.thumbnails import Thumbnailer
 from core.util import guess_ip
 
-log = logging.getLogger("tagdlna")
+log = logging.getLogger("prism")
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_WEB_DIR = os.path.join(PROJECT_DIR, "frontend", "dist")
+DEFAULT_DB = "prism.db"
+LEGACY_DB = "tagdlna.db"  # the default before the project was renamed from TagDLNA to Prism
+
+
+def default_db_path():
+    """./prism.db, or ./tagdlna.db if only that exists, so tags made before the rename are kept.
+
+    The thumbnail folder is named after the database (tagdlna-thumbs/), so it carries over too.
+    """
+    if not os.path.exists(DEFAULT_DB) and os.path.exists(LEGACY_DB):
+        log.info("Using %s from before the rename to Prism (rename it to %s, and its -thumbs folder, "
+                 "whenever you like)", LEGACY_DB, DEFAULT_DB)
+        return LEGACY_DB
+    return DEFAULT_DB
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="DLNA media server that organises videos by tag.")
     parser.add_argument("media", help="folder containing your videos (scanned recursively)")
-    parser.add_argument("--db", default="tagdlna.db", help="SQLite database file (default: ./tagdlna.db)")
-    parser.add_argument("--name", default="TagDLNA", help="server name shown in players (default: TagDLNA)")
+    parser.add_argument("--db", help="SQLite database file (default: ./prism.db)")
+    parser.add_argument("--name", default="Prism", help="server name shown in players (default: Prism)")
     parser.add_argument("--port", type=int, default=8200, help="HTTP port (default: 8200)")
     parser.add_argument("--ip", help="LAN IP address to advertise (auto-detected if omitted)")
     parser.add_argument("--rescan", type=float, default=10, metavar="MINUTES",
@@ -59,7 +73,7 @@ def parse_args():
                         help="built web UI to serve (default: frontend/dist next to server.py)")
     parser.add_argument("--allow-delete", action="store_true",
                         help="allow deleting videos from the web page (they're moved to a "
-                             ".tagdlna-trash folder inside the media folder until you empty it)")
+                             ".prism-trash folder inside the media folder until you empty it)")
     parser.add_argument("-v", "--verbose", action="store_true", help="log every request")
     args = parser.parse_args()
     if not os.path.isdir(args.media):
@@ -75,7 +89,7 @@ def make_thumbnailer(args, library):
     if not ffmpeg_path:
         log.info("ffmpeg not found: thumbnails are off (install ffmpeg or pass --ffmpeg PATH)")
         return None
-    # tagdlna.db -> tagdlna-thumbs/ next to it
+    # prism.db -> prism-thumbs/ next to it
     return Thumbnailer(os.path.splitext(library.db_path)[0] + "-thumbs", ffmpeg_path)
 
 
@@ -102,7 +116,8 @@ def main():
     # Build the pieces. Library is the data; MediaServer and WebApi are two
     # front doors to it (for players and for the browser); the HTTP server routes
     # requests to them; SSDP lets players find the HTTP server.
-    library = Library(args.media, args.db, folder_tags=not args.no_folder_tags, vr_tags=not args.no_vr_tags)
+    db_path = args.db or default_db_path()
+    library = Library(args.media, db_path, folder_tags=not args.no_folder_tags, vr_tags=not args.no_vr_tags)
     ip = args.ip or guess_ip()
     thumbnailer = make_thumbnailer(args, library)
     static = StaticFiles(args.web_dir)

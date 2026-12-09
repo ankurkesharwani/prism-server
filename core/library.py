@@ -1,4 +1,4 @@
-"""The video library: everything TagDLNA knows about your videos.
+"""The video library: everything Prism knows about your videos.
 
 This module owns the SQLite database and the media folder on disk. It:
 
@@ -43,7 +43,7 @@ from .constants import VIDEO_MIME, VR_TOKENS
 from .search import matches, parse_query, sort_videos
 from .util import normalize_tag
 
-log = logging.getLogger("tagdlna")
+log = logging.getLogger("prism")
 
 # --------------------------------------------------------------------------- database layout
 
@@ -86,7 +86,8 @@ MIGRATIONS = {
 
 # Deleted videos are moved here (inside the media folder, so it's a cheap rename
 # on the same disk). The scanner skips hidden folders, so they vanish from listings.
-TRASH_DIR = ".tagdlna-trash"
+TRASH_DIR = ".prism-trash"
+LEGACY_TRASH_DIR = ".tagdlna-trash"  # used before the project was renamed from TagDLNA to Prism
 
 # Fetches videos together with all their tags in one query. The tags come back
 # packed into one string: "name<RS>source<US>name<RS>source..." using the ASCII
@@ -406,7 +407,12 @@ class Library:
 
     @property
     def trash_dir(self):
-        return os.path.join(self.root, TRASH_DIR)
+        """The trash folder. A trash made before the rename keeps being used until it's emptied."""
+        trash = os.path.join(self.root, TRASH_DIR)
+        legacy_trash = os.path.join(self.root, LEGACY_TRASH_DIR)
+        if not os.path.isdir(trash) and os.path.isdir(legacy_trash):
+            return legacy_trash
+        return trash
 
     def _trash_destination(self, relative_path):
         """Where a video goes in the trash; adds " (2)", " (3)", ... if that name is taken."""

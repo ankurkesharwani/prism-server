@@ -22,7 +22,7 @@ from email.utils import formatdate
 
 from .constants import CDS_TYPE, CMS_TYPE, DEVICE_TYPE, SERVER_ID
 
-log = logging.getLogger("tagdlna")
+log = logging.getLogger("prism")
 
 
 class SSDP:

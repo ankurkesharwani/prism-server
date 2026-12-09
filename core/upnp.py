@@ -49,7 +49,7 @@ def device_description(friendly_name, device_uuid):
             '<root xmlns="urn:schemas-upnp-org:device-1-0" xmlns:dlna="urn:schemas-dlna-org:device-1-0">'
             "<specVersion><major>1</major><minor>0</minor></specVersion><device>"
             f"<deviceType>{DEVICE_TYPE}</deviceType><friendlyName>{xml_text(friendly_name)}</friendlyName>"
-            "<manufacturer>TagDLNA</manufacturer><modelName>TagDLNA</modelName>"
+            "<manufacturer>Prism</manufacturer><modelName>Prism</modelName>"
             "<modelDescription>Tag-based video server</modelDescription><modelNumber>1.0</modelNumber>"
             f"<UDN>uuid:{device_uuid}</UDN><dlna:X_DLNADOC>DMS-1.50</dlna:X_DLNADOC>"
             "<presentationURL>/</presentationURL><serviceList>"

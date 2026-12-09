@@ -1,10 +1,10 @@
 # 2. Architecture
 
-This page shows how TagDLNA is put together: which module does what, how a request flows through them, and what runs on which thread.
+This page shows how Prism is put together: which module does what, how a request flows through them, and what runs on which thread.
 
 ## The big picture
 
-TagDLNA is **one Python process** that does three jobs:
+Prism is **one Python process** that does three jobs:
 
 1. **Announces itself** on the network (SSDP, UDP port 1900).
 2. **Serves DLNA players**: device description, Browse requests, video files (HTTP, TCP port 8200).
@@ -38,7 +38,7 @@ flowchart TB
         LIB[library.py<br/>Library]
         SEARCH[search.py<br/>query language]
         THUMB[thumbnails.py<br/>Thumbnailer]
-        DB[(SQLite<br/>tagdlna.db)]
+        DB[(SQLite<br/>prism.db)]
         FS[(Media folder)]
     end
 

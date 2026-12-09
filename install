@@ -16,7 +16,7 @@ python3 -m venv "$VENV_DIR"
 
 echo "Setting permissions"
 chmod a=rx "$BASE_DIR/clean"
-chmod a=rx "$BASE_DIR/tagdlna"
+chmod a=rx "$BASE_DIR/prism-server"
 chmod a=rx "$BASE_DIR/install"
 
 # If requirements.txt does not exist, there are no python dependencies.
@@ -78,10 +78,10 @@ if [ -n "$RC_FILE" ] && [ -f "$RC_FILE" ]; then
   if ! grep -q "export PATH=\$PATH:$BASE_DIR" "$RC_FILE"; then
     echo "Setting environment PATH variable"
     printf "\nexport PATH=\$PATH:%s\n" "$BASE_DIR" >> "$RC_FILE"
-    echo "Installation successful. You can now use 'tagdlna /path/to/videos' in a new terminal window."
+    echo "Installation successful. You can now use 'prism-server /path/to/videos' in a new terminal window."
   else
     echo "PATH is already set in $RC_FILE. Skipping update."
-    echo "Installation successful. You can now use 'tagdlna /path/to/videos'."
+    echo "Installation successful. You can now use 'prism-server /path/to/videos'."
   fi
 else
   echo "${RC_FILE:-Shell rc file} not found."

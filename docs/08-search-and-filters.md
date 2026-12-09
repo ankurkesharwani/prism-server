@@ -2,7 +2,7 @@
 
 **Code:** `core/search.py` (server), `frontend/src/filters.js` and `components/FilterPanel.jsx` (web UI)
 
-TagDLNA has one small query language used in four places:
+Prism has one small query language used in four places:
 
 1. the web UI's **search box**,
 2. the **filter panel**, which writes queries for you,

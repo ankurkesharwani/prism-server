@@ -119,7 +119,7 @@ python3 server.py /path/to/videos     # terminal 1: the API on :8200
 cd frontend && npm run dev            # terminal 2: Vite dev server with hot reload
 ```
 
-Vite serves the React source directly and reloads the browser when you save a file. Its config (`vite.config.js`) **proxies** `/api`, `/media` and `/thumb` to `localhost:8200` (or `$TAGDLNA_URL`), so the page talks to the real server. Run `npm run build` (or `./install`) when done so `server.py` serves the new version.
+Vite serves the React source directly and reloads the browser when you save a file. Its config (`vite.config.js`) **proxies** `/api`, `/media` and `/thumb` to `localhost:8200` (or `$PRISM_URL`), so the page talks to the real server. Run `npm run build` (or `./install`) when done so `server.py` serves the new version.
 
 ## Next
 

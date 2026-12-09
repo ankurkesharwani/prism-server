@@ -1,4 +1,4 @@
-# 11. Extending TagDLNA
+# 11. Extending Prism
 
 Recipes for the most likely changes, each pointing at exactly which files to touch. They assume you've read [doc 2](02-architecture.md) and [doc 5](05-content-directory.md).
 
@@ -80,7 +80,7 @@ Example: a **play count**.
 
 ## Testing changes
 
-There's no test suite yet. The approach used while building TagDLNA:
+There's no test suite yet. The approach used while building Prism:
 
 - **Record and compare.** Before refactoring, run a fixed set of `curl` requests (Browse every container type, every API endpoint, Range requests) against a copy of a small sample library and save the output. Afterwards, run them again and `diff`. Start the server with `PYTHONHASHSEED=0` so tag IDs come out the same on every run (automatic tags are computed from a Python `set`, whose order otherwise varies between runs).
 - **Pure functions are easy to test directly**: `search.parse_query` / `matches`, `upnp.render_didl`, `Library.auto_tags`:

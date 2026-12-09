@@ -36,7 +36,7 @@ from .thumbnails import Thumbnailer
 from .upnp import CDS_SCPD, CMS_SCPD, soap_envelope, soap_fault
 from .util import ApiError, NoSuchObject
 
-log = logging.getLogger("tagdlna")
+log = logging.getLogger("prism")
 
 MEDIA_PATH_RE = re.compile(r"^/media/(\d+)(?:/.*)?$")
 THUMB_PATH_RE = re.compile(r"^/thumb/(\d+)\.jpg$")
