@@ -1,0 +1,13 @@
+# Python dependencies for TagDLNA, installed into venv/ by `./install`.
+#
+# The server currently uses only the Python standard library (3.8+), so there
+# is nothing to install here yet. Add pinned packages below as needed, e.g.:
+#   somepackage==1.2.3
+#
+# Other requirements (not installable with pip):
+#   - Node.js 20+ and npm: builds the web UI. Its packages are pinned in
+#     frontend/package-lock.json and installed by `./install`.
+#   - ffmpeg (optional): makes video thumbnails. Without it everything else works.
+#       Debian/Ubuntu: sudo apt install ffmpeg
+#       Fedora:        sudo dnf install ffmpeg
+#       macOS:         brew install ffmpeg
